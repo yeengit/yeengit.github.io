@@ -115,7 +115,11 @@ const audio=new Audio();
 audio.preload='auto';
 const picker=find('.picker select');
 const seek=find('.timeline input');
-const tracks=profile.tracks;
+// The published tracks are at the site root. Local previews keep them in music/.
+const tracks=profile.tracks.map(track=>({
+  ...track,file:location.hostname==='yeengit.github.io'?track.file.split('/').pop():track.file
+}));
+let retry=false,wantsPlay=false,attempt=0;
 tracks.forEach(({title},i)=>picker.add(new Option((i+1)+'. '+title,i)));
 let current=0;
 const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -128,12 +132,44 @@ function loadTrack(index,play=false){
   seek.value=0;
   seek.disabled=true;
   find('time').textContent=find('.timeline span').textContent='0:00';
+  retry=false;
+  wantsPlay=play;
+  attempt++;
   audio.src=file;
   if(play)start();
 }
-function start(){
-  audio.play().catch(e=>{if(e.name!=='AbortError')notice('Could not play this track')});
+function playbackError(message){
+  wantsPlay=false;
+  notice(tracks[current].file+' · '+message);
+  console.warn('Playback failed',audio.src,audio.error?.message || message);
 }
+function recover(){
+  if(!wantsPlay)return;
+  if(!retry){
+    retry=true;
+    audio.src=tracks[current].file+'?retry='+Date.now();
+    start();
+    return;
+  }
+  playbackError(({2:'Network error',3:'Audio decoding failed',4:'File unavailable or unsupported'})[audio.error?.code] || 'Playback failed');
+}
+function start(){
+  wantsPlay=true;
+  const id=++attempt;
+  if(audio.error){recover();return}
+  audio.play().catch(error=>{
+    if(id!==attempt || error.name==='AbortError')return;
+    if(error.name==='NotAllowedError')playbackError('Tap Play to allow sound');
+    else recover();
+  });
+}
+audio.onerror=()=>{
+  if(audio.error && wantsPlay)recover();
+};
+audio.onplaying=()=>{
+  retry=false;
+  find('output').textContent='';
+};
 audio.onloadedmetadata=()=>{
   seek.max=audio.duration;
   seek.disabled=false;
@@ -150,7 +186,15 @@ audio.onplay=audio.onpause=()=>{
 audio.onended=()=>loadTrack(current+1,true);
 seek.oninput=()=>audio.currentTime=Number(seek.value);
 picker.onchange=()=>loadTrack(picker.selectedIndex,true);
-find('#sound').onclick=()=>audio.paused?start():audio.pause();
+find('#sound').onclick=()=>{
+  if(audio.paused){
+    if(audio.error)retry=false;
+    start();
+  }else{
+    wantsPlay=false;
+    audio.pause();
+  }
+};
 find('#prev').onclick=()=>loadTrack(current-1,true);
 find('#next').onclick=()=>loadTrack(current+1,true);
 const volume=find('#volume');
@@ -173,4 +217,5 @@ find('#enter').addEventListener('click',()=>{
   }
   requestAnimationFrame(fade);
 },{once:true});
+
 
