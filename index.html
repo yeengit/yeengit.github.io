@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#010204">
+<title>ყεεɳ • #yeenluvsyu</title>
+<link rel="icon" href="discord-avatar.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div class="eye" aria-hidden="true"><canvas id="sky"></canvas><canvas id="dial"></canvas><span hidden id="message"></span></div>
+<button id="enter" type="button">
+  <canvas id="entryInk" aria-hidden="true"></canvas>
+  <svg aria-hidden="true" viewBox="0 0 80 48"><path d="M3 24Q40-16 77 24Q40 64 3 24Z"/><circle cx="40" cy="24" r="13"/><circle cx="40" cy="24" r="5" fill="currentColor"/></svg>
+  <span>Click to enter</span>
+</button>
+<div class="stack" inert>
+<main>
+<button id="share" aria-label="Share profile" title="Share profile"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg></button>
+<section class="identity">
+<a id="discord" class="portrait" target="_blank" rel="noopener noreferrer" aria-label="Open Discord profile"><img width="120" height="120" alt=""><i id="status" data-tip="Connecting..." aria-hidden="true"></i></a>
+<div><div class="title"><h1 dir="auto"></h1>
+<span class="marks">
+<span tabindex="0" role="img" aria-label="Owner" data-tip="Owner"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 6l5 4 5-7 5 7 5-4-3 11H5Z"/><path d="M6 21h12"/></svg></span>
+<span tabindex="0" role="img" aria-label="Developer" data-tip="Developer"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg></span>
+<span tabindex="0" role="img" aria-label="Producer" data-tip="Producer"><svg viewBox="0 0 24 24"><path d="M8 18V6l13-3v12M8 10l13-3"/><g fill="currentColor"><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g></svg></span>
+</span></div>
+<a id="handle" target="_blank" rel="noopener noreferrer"></a>
+<p></p></div>
+</section>
+<small id="activity" hidden></small>
+<footer>
+<span tabindex="0" data-tip="Visits" aria-label="Visits" id="visits"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b id="count">…</b></span>
+<span tabindex="0" data-tip="UID" aria-label="UID 1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3 6 21M18 3l-4 18M4 8h17M3 16h17"/></svg>1</span>
+</footer>
+</main>
+<section class="player" aria-label="Music player">
+<div class="art"></div>
+<div class="track"><label class="picker"><strong id="song"></strong><select aria-label="Choose track"></select></label>
+<div class="timeline"><time>0:00</time><input type="range" aria-label="Seek" min="0" max="84" value="0" step=".1"><span>0:00</span></div></div>
+<button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4 8 12l12 8z"/></svg></button>
+<button id="sound" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M5 2v20l16-10Z"/></svg></button>
+<button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M19 4h-3v16h3zM4 4l12 8-12 8z"/></svg></button><input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume" title="Volume">
+</section>
+</div><output role="status"></output>
+<script src="playlist.js"></script><script src="profile.js"></script>
+<script src="eye/settings.js"></script>
+<script src="eye/detail.js"></script>
+<script src="eye/shaders.js"></script>
+<script src="intro.js"></script><script src="eye/oculus.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
