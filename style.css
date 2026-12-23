@@ -36,7 +36,7 @@ footer svg{width:18px;stroke-width:2.6}
 .player .art{border-radius:16px;width:64px;background:radial-gradient(circle at 63% 31%,white 0 7%,transparent 8%),linear-gradient(155deg,transparent 60%,#191833 61%),linear-gradient(30deg,#151326 39%,transparent 40%),linear-gradient(#1d2252,#cd94eb)}
 .track,.timeline input{flex:1}
 .timeline{gap:9px;color:#bbbcc8;font-size:14px;margin-top:7px;font-variant-numeric:tabular-nums}
-input{min-width:0;width:100%;height:4px;cursor:pointer;accent-color:white}
+input{min-width:0;width:100%;height:22px;cursor:pointer}
 .player button{padding:6px 2px}
 .player svg{fill:white;stroke:none;width:20px}
 #sound svg{width:26px}
@@ -83,7 +83,7 @@ p{overflow-wrap:anywhere}
 .eye{opacity:0}
 .portrait img{display:block;object-fit:cover}
 .arrow{margin-left:auto;margin-right:10px;width:21px;opacity:.75}
-#volume{writing-mode:vertical-lr;direction:rtl;flex:none;width:18px;height:56px;margin:0 0 0 5px;accent-color:white;touch-action:none}
+#volume{writing-mode:vertical-lr;direction:rtl;flex:none;width:18px;height:56px;margin:0 0 0 5px;touch-action:none}
 #sound.waiting{filter:drop-shadow(0 0 6px white)}
 @media(max-width:600px){
  #volume{height:42px;margin:0;width:16px}
@@ -134,3 +134,30 @@ body.locked{overflow:hidden}
 #handle{display:inline-block;margin-top:5px;font-size:15px;overflow-wrap:anywhere;max-width:100%}
 #handle:hover{text-decoration:underline}
 #activity:not([hidden]){display:block;margin:18px 0 0;overflow-wrap:anywhere}
+
+/* Use the panel hue for both axes, keeping the entire rail transparent. */
+.player input[type=range]{
+  -webkit-appearance:none;appearance:none;background:transparent;
+  border:0;padding:0;--rail:rgb(var(--accent)/.82);
+  --ring:color-mix(in srgb,rgb(var(--accent)) 75%,white);
+  --halo:0 0 7px rgb(var(--accent)/.5);
+}
+.player input[type=range]:focus-visible{outline:1px solid var(--ring);outline-offset:3px;border-radius:8px}
+.player input[type=range]::-webkit-slider-runnable-track{
+  block-size:6px;box-sizing:border-box;border:1px solid var(--rail);
+  background:transparent;border-radius:10px;
+}
+.player input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;
+  width:14px;height:14px;margin-block-start:-5px;border-radius:50%;
+  border:2px solid var(--ring);background:transparent;box-shadow:var(--halo);
+}
+.player input[type=range]::-moz-range-track{
+  block-size:6px;box-sizing:border-box;border:1px solid var(--rail);
+  background:transparent;border-radius:10px;
+}
+.player input[type=range]::-moz-range-progress{background:transparent;border:0}
+.player input[type=range]::-moz-range-thumb{
+  box-sizing:border-box;width:14px;height:14px;border-radius:50%;
+  border:2px solid var(--ring);background:transparent;box-shadow:var(--halo);
+}
